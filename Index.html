@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Medhjaa ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ❤️ FLOWING HEARTS */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 3;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .from {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #888;
+      font-style: italic;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #333;
+      position: absolute;
+    }
+
+    .shake {
+      animation: shake 0.3s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(3px,-3px); }
+      50% { transform: translate(-3px,3px); }
+      75% { transform: translate(3px,3px); }
+      100% { transform: translate(0,0); }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="card">
+    <h1>Hey Medhjaa ❤️</h1>
+    <p>Will you be my Valentine? 💕</p>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+
+    <div class="from">— From Shubham ❤️</div>
+  </div>
+
+  <script>
+    /* ❤️ FLOWING HEARTS */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 14 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    /* 😈 NO BUTTON */
+    const noBtn = document.getElementById("noBtn");
+    const texts = ["No 🙈", "Are you sure? 😏", "Nice try 😜", "Impossible 😈"];
+
+    function moveButton() {
+      noBtn.style.left = Math.random() * (window.innerWidth - noBtn.offsetWidth) + "px";
+      noBtn.style.top = Math.random() * (window.innerHeight - noBtn.offsetHeight) + "px";
+      noBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+      noBtn.classList.add("shake");
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    /* 🎉 CONFETTI */
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    function confettiBlast() {
+      pieces = [];
+      for (let i = 0; i < 160; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 6 + 4,
+          dx: Math.random() * 4 - 2,
+          dy: Math.random() * 4 + 2,
+          color: `hsl(${Math.random() * 360},100%,60%)`
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    function yesClicked() {
+      confettiBlast();
+      document.body.innerHTML += `
+        <div style="
+          position:fixed;
+          inset:0;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          background:linear-gradient(135deg,#ff758c,#ff7eb3);
+          color:white;
+          text-align:center;
+          z-index:5;
+          font-family:Poppins,sans-serif;
+        ">
+          <h1>Yayyy Medhjaa 💖🎉</h1>
+          <p style="font-size:18px; max-width:320px;">
+            I knew it 😌❤️<br><br>
+            You just made my Valentine’s Day perfect ✨
+          </p>
+          <p style="margin-top:20px; font-style:italic;">
+            — From Shubham ❤️
+          </p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
